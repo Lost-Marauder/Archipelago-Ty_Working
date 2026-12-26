@@ -15,25 +15,28 @@ def create_and_connect_regions(world: DDSWorld) -> None:
 
 def create_all_regions(world: DDSWorld) -> None:
     # Creating a region is as simple as calling the constructor of the Region class.
-    room = Region("Room", world.player, world.multiworld)
-    gunSet = Region("Gun", world.player, world.multiworld)
-    hackSet = Region("Hack", world.player, world.multiworld)
+    apartment = Region("Apartment", world.player, world.multiworld)
+    gunSet = Region("Gun Stuff", world.player, world.multiworld)
+    hackSet = Region("Hack Stuff", world.player, world.multiworld)
 
     # Let's put all these regions in a list.
-    # regions = [room, gunSet, hackSet]
+    regions = [apartment, gunSet, hackSet]
 
     # shop = Region("Shop", world.player, world.multiworld)
     # regions.append(shop)
 
-def connect_regions(world: CornerpondWorld) -> None:
+    world.multiworld.regions += regions
+
+
+def connect_regions(world: DDSWorld) -> None:
     # We have regions now, but still need to connect them to each other.
     # But wait, we no longer have access to the region variables we created in create_all_regions()!
     # Luckily, once you've submitted your regions to multiworld.regions,
     # you can get them at any time using world.get_region(...).
-    room = world.get_region("Room")
-    gunSet = world.get_region("Gun")
-    hackSet = world.get_region("Hack")
+    apartment = world.get_region("Apartment")
+    gunSet = world.get_region("Gun Stuff")
+    hackSet = world.get_region("Hack Stuff")
 
-    room.connect(gunSet, "Base to Gun")
-    room.connect(hackSet, "Base to Hack")
-    # room.connect(catacombsGen, "Lake to Catacombs")
+    apartment.connect(gunSet, "Base to Gun")
+    apartment.connect(hackSet, "Base to Hack")
+    # startingRoom.connect(catacombsGen, "Lake to Catacombs")

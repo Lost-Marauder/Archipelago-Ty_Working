@@ -4,8 +4,6 @@ from typing import (Any, ClassVar, Dict, Set, TYPE_CHECKING)
 # Imports of base Archipelago modules must be absolute.
 from worlds.AutoWorld import World
 
-
-
 # Imports of your world's files must be relative.
 from . import items, locations, options, regions, rules, webworld
 
@@ -34,7 +32,7 @@ class DDSWorld(World):
 
     # There is always one region that the generator starts from & assumes you can always go back to.
     # This defaults to "Menu", but you can change it by overriding origin_region_name.
-    origin_region_name = "Room"
+    origin_region_name = "Apartment"
 
 
     # Define item groups in items.py and populate them accordingly here.
@@ -46,12 +44,12 @@ class DDSWorld(World):
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
 
-    location_name_groups: ClassVar[Dict[str, Set[str]]] = {
-        "Mission 0": locations.baseLocations,
-        "Mission 1": locations.primaryLocations,
-        "Mission 2": locations.secondaryLocations,
+    #location_name_groups: ClassVar[Dict[str, Set[str]]] = {
+    #    "Base": locations.room,
+    #    "Gun": locations.primaryLocations,
+    #    "Hack": locations.secondaryLocations,
 
-    }
+    #}
 
     def set_rules(self) -> None:
         rules.set_all_rules(self)
@@ -77,7 +75,7 @@ class DDSWorld(World):
     # slot_data is just a dictionary using basic types, that will be converted to json when sent to the client.
     # UT Support, hopefully?
     # def fill_slot_data(self) -> Mapping[str, Any]:
-        return {
-            "options": self.options.as_dict('fish_locations', 'total_ducks', 'require_ducks',
-                                            'secrets_enabled', 'money_exp', 'region_unlock'),
-        }
+    #    return {
+    #        "options": self.options.as_dict('fish_locations', 'total_ducks', 'require_ducks',
+    #                                        'secrets_enabled', 'money_exp', 'region_unlock'),
+    #    }
