@@ -8,7 +8,6 @@ from rule_builder.options import OptionFilter
 from rule_builder.rules import Has, HasAll, Rule
 
 from BaseClasses import CollectionState
-from worlds.generic.Rules import add_rule, set_rule
 
 if TYPE_CHECKING:
     from .world import DDSWorld
@@ -26,13 +25,16 @@ def set_all_rules(world: DDSWorld) -> None:
 
 def set_all_entrance_rules(world: DDSWorld) -> None:
     # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
-    gun_Unlock = world.get_entrance("Base to Gun")
-    hack_Unlock = world.get_entrance("Base to Hack")
+    gun_Unlock = world.get_entrance("Apartment to Gun")
+    hack_Unlock = world.get_entrance("Apartment to Hack")
+    stupid_Unlock = world.get_entrance("Stupid")
 
+    is_Stupid = Has("Apartment Key")
     can_Hack = Has("Hack Unlock")
     can_Shoot = Has("Gun Unlock")
     world.set_rule(gun_Unlock, can_Shoot)
     world.set_rule(hack_Unlock, can_Hack)
+    world.set_rule(stupid_Unlock, is_Stupid)
 
 def set_all_location_rules(world: DDSWorld) -> None:
 

@@ -37,6 +37,9 @@ LOCATION_NAME_TO_ID = {
     "theclimbmission": 20,
     "debtendingemail":  21,
     "concierge_apartment_ending": 22,
+    "Really Stupid": 97,
+    "Stupid": 98,
+    "Also Stupid": 99,
 
     #'Events'. Doesn't seem Hammy knows what these are yet.
     # "meet starbucc": 31,
@@ -85,12 +88,17 @@ def get_location_names_with_ids(location_names: list[str]) -> dict[str, int | No
     return {location_name: LOCATION_NAME_TO_ID[location_name] for location_name in location_names}
 
 def create_regular_locations(world: DDSWorld) -> None:
+    menu = world.get_region("Menu")
     apartment = world.get_region("Apartment")
     gunSet = world.get_region("Gun Stuff")
     hackSet = world.get_region("Hack Stuff")
 
+    menu_locations = get_location_names_with_ids(
+        ["Stupid", "Also Stupid", "Really Stupid"]
+    )
+    menu.add_locations(menu_locations, DDSLocation)
     apartment_locations = get_location_names_with_ids(
-        ["sushi", "crispmission", "paganmission", "cabin", "conciergedateemail", "small_basement",
+         ["sushi", "crispmission", "paganmission", "cabin", "conciergedateemail", "small_basement",
          "dogmirrorshowdown", "cloudofficemission", "prisonbreak", "mall", "angelmission2", "train",
          "acidrainoffice", "lilies", "maliciousemails", "exodusmission", "angelmission1", "theclimbmission",
          "debtendingemail", "concierge_apartment_ending"]
@@ -106,7 +114,7 @@ def create_regular_locations(world: DDSWorld) -> None:
     hackSet.add_locations(hackSet_locations, DDSLocation)
 
 def create_events(world: DDSWorld) -> None:
-    apartment = world.get_region("Apartment")
-    apartment.add_event(
+    menu = world.get_region("Apartment")
+    menu.add_event(
         "Testing Complete", "Victory", location_type=DDSLocation, item_type=items.DDSItem
     )

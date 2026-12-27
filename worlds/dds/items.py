@@ -35,6 +35,7 @@ ITEM_NAME_TO_ID = {
     "Ammo Upgrade": 16,
     "Hacking Upgrade": 17,
     "Ligma": 18,
+    "Apartment Key": 99
 }
 
 # Items should have a defined default classification.
@@ -46,18 +47,19 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Gunmeister": ItemClassification.useful,
     "Acrobat": ItemClassification.useful,
     "Medic": ItemClassification.useful,
-    "Technician": ItemClassification.useful,
-    "Chronomancer": ItemClassification.useful,
+    "Technician": ItemClassification.progression,
+    "Chronomancer": ItemClassification.progression,
     "Esper": ItemClassification.useful,
     "Hacker": ItemClassification.useful,
     "Empath": ItemClassification.useful,
     "Knight": ItemClassification.useful,
     "Necromancer": ItemClassification.useful,
-    "Jester": ItemClassification.useful,
+    "Jester": ItemClassification.progression,
     "Health Upgrade": ItemClassification.filler,
     "Ammo Upgrade": ItemClassification.filler,
     "Hacking Upgrade": ItemClassification.filler,
     "Ligma": ItemClassification.filler,
+    "Apartment Key": ItemClassification.progression,
 }
 
 
@@ -106,6 +108,7 @@ def create_all_items(world: DDSWorld) -> None:
         world.create_item("Knight"),
         world.create_item("Necromancer"),
         world.create_item("Jester"),
+        world.create_item("Apartment Key")
     ]
     number_of_items = len(itempool)
 
