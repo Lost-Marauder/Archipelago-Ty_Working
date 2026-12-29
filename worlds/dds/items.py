@@ -18,48 +18,57 @@ if TYPE_CHECKING:
 # Even if an item doesn't exist on specific options, it must be present in this lookup.
 ITEM_NAME_TO_ID = {
     "Gun Unlock": 1,
-    "Hack Unlock": 2,
-    "Infiltrator": 3,
-    "Gunmeister": 4,
-    "Acrobat": 5,
-    "Medic": 6,
-    "Technician": 7,
-    "Chronomancer": 8,
-    "Esper": 9,
-    "Hacker": 10,
-    "Empath": 11,
-    "Knight": 12,
-    "Necromancer": 13,
-    "Jester": 14,
-    "Health Upgrade": 15,
-    "Ammo Upgrade": 16,
-    "Hacking Upgrade": 17,
-    "Ligma": 18,
-    "Apartment Key": 99
+    "Terminal Unlock": 2,
+    "Melee Unlock": 3,
+
+    "Infiltrator": 11,
+    "Gunmeister": 12,
+    "Acrobat": 13,
+    "Medic": 14,
+    "Technician": 15,
+    "Chronomancer": 16,
+    "Esper": 17,
+    "Hacker": 18,
+    "Empath": 19,
+    "Knight": 20,
+    "Necromancer": 21,
+    "Jester": 22,
+
+    # "The Concierge Unlock": 101,
+    # "The Hand Unlock": 102,
+    # "Duvet Unlock": 103,
+    # "Starbucc Unlock": 104,
+
+    # "Progressive Concierge": 111,
+    # "Progressive Hand": 112,
+    # "Progressive Duvet": 113,
+    # "Progressive Starbucc": 114,
+
+    # "Mission Level Up": 90,
+    "Chiplet": 91,
+    # "Ligma": 99,
 }
 
 # Items should have a defined default classification.
 # In our case, we will make a dictionary from item name to classification.
 DEFAULT_ITEM_CLASSIFICATIONS = {
     "Gun Unlock": ItemClassification.progression | ItemClassification.useful,
-    "Hack Unlock": ItemClassification.progression | ItemClassification.useful,
-    "Infiltrator": ItemClassification.useful,
-    "Gunmeister": ItemClassification.useful,
-    "Acrobat": ItemClassification.useful,
-    "Medic": ItemClassification.useful,
+    "Terminal Unlock": ItemClassification.progression | ItemClassification.useful,
+    "Melee Unlock": ItemClassification.progression | ItemClassification.useful,
+    "Infiltrator": ItemClassification.progression,
+    "Gunmeister": ItemClassification.progression,
+    "Acrobat": ItemClassification.progression,
+    "Medic": ItemClassification.progression,
     "Technician": ItemClassification.progression,
     "Chronomancer": ItemClassification.progression,
-    "Esper": ItemClassification.useful,
-    "Hacker": ItemClassification.useful,
-    "Empath": ItemClassification.useful,
-    "Knight": ItemClassification.useful,
-    "Necromancer": ItemClassification.useful,
+    "Esper": ItemClassification.progression,
+    "Hacker": ItemClassification.progression,
+    "Empath": ItemClassification.progression,
+    "Knight": ItemClassification.progression,
+    "Necromancer": ItemClassification.progression,
     "Jester": ItemClassification.progression,
-    "Health Upgrade": ItemClassification.filler,
-    "Ammo Upgrade": ItemClassification.filler,
-    "Hacking Upgrade": ItemClassification.filler,
-    "Ligma": ItemClassification.filler,
-    "Apartment Key": ItemClassification.progression,
+    # "Mission Level Up": ItemClassification.progression,
+    "Chiplet": ItemClassification.filler,
 }
 
 
@@ -73,7 +82,7 @@ class DDSItem(Item):
 # To do this, it must define a function called world.get_filler_item_name(), which we will define in world.py later.
 # For now, let's make a function that returns the name of a random filler item here in items.py.
 def get_random_filler_item_name(world: DDSWorld) -> str:
-    return "Ligma"
+    return "Chiplet"
 
 
 def create_item_with_correct_classification(world: DDSWorld, name: str) -> DDSItem:
@@ -95,7 +104,8 @@ def create_all_items(world: DDSWorld) -> None:
 
     itempool: list[Item] = [
         world.create_item("Gun Unlock"),
-        world.create_item("Hack Unlock"),
+        world.create_item("Terminal Unlock"),
+        world.create_item("Melee Unlock"),
         world.create_item("Infiltrator"),
         world.create_item("Gunmeister"),
         world.create_item("Acrobat"),
@@ -108,7 +118,7 @@ def create_all_items(world: DDSWorld) -> None:
         world.create_item("Knight"),
         world.create_item("Necromancer"),
         world.create_item("Jester"),
-        world.create_item("Apartment Key")
+        # world.create_item("Mission Level Up")
     ]
     number_of_items = len(itempool)
 

@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 # from .options import deathlink
 
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, HasAll, Rule
+from rule_builder.rules import Has, HasAll, Rule, HasAny
 
 from BaseClasses import CollectionState
 
@@ -30,16 +30,16 @@ def set_all_entrance_rules(world: DDSWorld) -> None:
     stupid_Unlock = world.get_entrance("Stupid")
 
     is_Stupid = Has("Apartment Key")
-    can_Hack = Has("Hack Unlock")
-    can_Shoot = Has("Gun Unlock")
-    world.set_rule(gun_Unlock, can_Shoot)
+    can_Hack = Has("Terminal Unlock")
+    can_Kill = HasAny("Gun Unlock","Melee Unlock")
+    world.set_rule(gun_Unlock, can_Kill)
     world.set_rule(hack_Unlock, can_Hack)
     world.set_rule(stupid_Unlock, is_Stupid)
 
 def set_all_location_rules(world: DDSWorld) -> None:
 
     victory_con = world.get_location("Testing Complete")
-    testing_Conditions = HasAll("Jester", "Technician","Chronomancer")
+    testing_Conditions = HasAll("Jester", "Technician", "Chronomancer")
     world.set_rule(victory_con, testing_Conditions)
 
 def set_completion_condition(world: DDSWorld) -> None:
