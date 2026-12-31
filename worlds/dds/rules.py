@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 # from .options import deathlink
 
 from rule_builder.options import OptionFilter
-from rule_builder.rules import Has, HasAll, Rule, HasAny, HasGroup, CanReachRegion
+from rule_builder.rules import Has, HasAll, Rule, HasAny, HasGroup, CanReachRegion, CanReachLocation
 
 from BaseClasses import CollectionState
 
@@ -25,9 +25,14 @@ def set_all_rules(world: DDSWorld) -> None:
 
 def set_all_entrance_rules(world: DDSWorld) -> None:
     # First, we need to actually grab our entrances. Luckily, there is a helper method for this.
-    # gun_Unlock = world.get_entrance("Apartment to Gun")
-    # hack_Unlock = world.get_entrance("Apartment to Hack")
-    # Those need to be converted to location groups.
+
+    # the very basics are just
+    # hack required for Concierge, Duvet, PGD, Starbucc, and flybynight
+    # any form of damage is required for Hand (melee, gun, hack, vocations)
+
+    
+    canDamage = Has("Gun Unlock") | Has("Melee Unlock")
+    canHack = Has("Terminal Unlock")
 
     level1 = world.get_entrance("Unlock Level 1")
     level2 = world.get_entrance("Unlock Level 2")
@@ -43,11 +48,13 @@ def set_all_entrance_rules(world: DDSWorld) -> None:
     accessLevel2 = Has("Mission Level Up", 2)
     accessLevel3 = Has("Mission Level Up", 3)
     accessLevel4 = Has("Mission Level Up", 4)
-    accessLevel5 = Has("Mission Level Up", 5)
+    accessLevel5 = Has("Mission Level Up", 5) & canHack & canDamage
     accessLevel6 = Has("Mission Level Up", 6)
     accessLevel7 = Has("Mission Level Up", 7)
     accessLevel8 = Has("Mission Level Up", 8)
     accessLevel9 = Has("Mission Level Up", 9)
+
+
 
     world.set_rule(level1, accessLevel1)
     world.set_rule(level2, accessLevel2)
@@ -155,9 +162,9 @@ def set_all_entrance_rules(world: DDSWorld) -> None:
 
 
 def set_all_location_rules(world: DDSWorld) -> None:
-
+    canComplete = CanReachLocation("CHAMPION")
     victory_con = world.get_location("Testing Complete")
-    testing_Conditions = HasGroup("Vocations", 3)
+    testing_Conditions = HasGroup("Vocations", 3) & canComplete
     world.set_rule(victory_con, testing_Conditions)
 
 def set_completion_condition(world: DDSWorld) -> None:

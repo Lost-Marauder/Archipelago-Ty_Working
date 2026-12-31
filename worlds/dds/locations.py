@@ -6,238 +6,22 @@ from typing import (ClassVar, Dict, Set, TYPE_CHECKING)
 
 from BaseClasses import ItemClassification, Location
 
-from . import items
+from . import items, location_groups
 
 if TYPE_CHECKING:
     from .world import DDSWorld
 
-LOCATION_NAME_TO_ID = {
-    # Concierge
-    "OFF SITE TASK": 101,
-    "ABANDONED SITE": 102,
-    "ON SITE TASK": 103,
-    "MOVING TARGET": 104,
-    "CABIN IN THE WOODS": 105,
-    "MALICIOUS EMAILS": 106,
-    # Hand or Neither
-    "ADVANCED ASSIGNMENT": 107,
-    "SHOPPING MALL": 108,
-    "SWAMP OP": 109,
-    # Choose Concierge
-    "NEGOTIATION FAILURE": 110,
-    "PRISON BREAK": 111,
-    "HOSTILE TAKEOVER": 112,
+LOCATION_NAME_TO_ID = {}
 
-    "I NEED YOU": 113,
-    "CHAMPION": 114,
-    "THE CLIMB": 115,
-    "VACATION": 116,
-    # Might need to convert this to an event for UT compatibility.
-
-    # Hand
-    "OPTIONAL ASSIGNMENT": 201,
-    "DESERT OP": 202,
-    "PEST CONTROL": 203,
-
-    # Duvet
-    "DEEP DIVE": 301,
-    "APARTMENT": 302,
-    "GO TIME BABY": 303,
-    "OPPORTUNITY": 304,
-    # "PARTY TIME": 305,
-    "GO TIME": 306,
-
-    # Starbucc
-    "A TASTE": 401,
-    "ORGANIC SECTOR": 402,
-    "BELLAGAMBA": 403,
-    "EMPLOYEE SOCIAL 2": 404,
-    "STARBUCC RECOVERY": 405,
-    "FRIENDS FOREVER": 406,
-    # "ARMED ROBBERY": 407,
-    # "COFFEE HOUR": 408,
-
-    # Procedural Generation
-    "TEST 1": 501,
-    "TEST 2": 502,
-    "TEST 3": 503,
-    "INVITATION": 504,
-
-    # flybynight
-    "OOPS LOST MY PACKAGE": 601,
-
-    # Angel
-    "OUTPOST RECOVERY": 701,
-    "CRITICAL STRUCTURE": 702,
-    "GIVE AND TAKE": 703,
-    "EXODUS": 704,
-
-    # Chiplet Pickups, chipups if you will.
-    # Apartment Pickups
-    "APARTMENT: CHIPLET 1": 9990,
-    "APARTMENT: CHIPLET 2": 9991,
-    # "APARTMENT: CHIPLET 3": 9992,
-
-    # Concierge
-    # "OFF SITE TASK: CHIPLET": 1010,
-    # "ABANDONED SITE: CHIPLET": 1020,
-    # "ON SITE TASK: CHIPLET": 1030,
-    # "MOVING TARGET: CHIPLET": 1040,
-    # "CABIN IN THE WOODS: CHIPLET": 1050,
-    # "MALICIOUS EMAILS: CHIPLET": 1060,
-    # "ADVANCED ASSIGNMENT: CHIPLET 1": 1070,
-    # "ADVANCED ASSIGNMENT: CHIPLET 2": 1071,
-    # "SHOPPING MALL: CHIPLET": 1080,
-    # "SWAMP OP: CHIPLET": 1090,
-    # "I NEED YOU: CHIPLET": 1100,
-    # "CHAMPION: CHIPLET": 1110,
-    # Might need to convert this to an event for UT compatibility.
-
-    # Hand
-    # "OPTIONAL ASSIGNMENT: CHIPLET": 2010,
-    # "PEST CONTROL: CHIPLET": 2030,
-
-    # Duvet
-    # "DEEP DIVE: CHIPLET 1": 3010,
-    # "DEEP DIVE: CHIPLET 2": 3011,
-    # "GO TIME BABY: CHIPLET": 3030,
-    # "OPPORTUNITY: CHIPLET 1": 3040,
-    # "OPPORTUNITY: CHIPLET 2": 3041,
-    # "OPPORTUNITY: CHIPLET 3": 3042,
-    # "OPPORTUNITY: CHIPLET 4": 3043,
-
-    # Starbucc
-    # "A TASTE: CHIPLET": 4010,
-    # "ORGANIC SECTOR: CHIPLET": 4020,
-    # "BELLAGAMBA: CHIPLET": 4030,
-    # "STARBUCC RECOVERY: CHIPLET": 4050,
-    # "FRIENDS FOREVER: CHIPLET": 4060,
-    # "ARMED ROBBERY: CHIPLET": 4070,
-    # "COFFEE HOUR: CHIPLET": 4080,
-
-    # PGD
-    # "TEST 1: CHIPLET": 5010,
-    # "TEST 2: CHIPLET": 5020,
-    # "TEST 3: CHIPLET": 5030,
-    # "INVITATION: CHIPLET": 5040,
-
-    # flybynight
-    # "OOPS LOST MY PACKAGE: CHIPLET 1": 6010,
-    # "OOPS LOST MY PACKAGE: CHIPLET 2": 6011,
-
-    # Angel
-    # "OUTPOST RECOVERY: CHIPLET": 7010,
-    # "CRITICAL STRUCTURE: CHIPLET": 7020,
-    # "GIVE AND TAKE: CHIPLET": 7030,
-    # "EXODUS: CHIPLET": 7040,
-}
-    # Add location groups for each mission set, and chiplets.
-
-    # Group by questline time.
-concierge_questline = {
-    # Concierge
-    "OFF SITE TASK": 101,
-    "ABANDONED SITE": 102,
-    "ON SITE TASK": 103,
-    "MOVING TARGET": 104,
-    "CABIN IN THE WOODS": 105,
-    "MALICIOUS EMAILS": 106,
-    # Hand or Neither
-    "ADVANCED ASSIGNMENT": 107,
-    "SHOPPING MALL": 108,
-    "SWAMP OP": 109,
-    # Choose Concierge
-    "NEGOTIATION FAILURE": 110,
-    "PRISON BREAK": 111,
-    "HOSTILE TAKEOVER": 112,
-
-    "I NEED YOU": 113,
-    "CHAMPION": 114,
-    "THE CLIMB": 115,
-    "VACATION": 116,
-    # "OFF SITE TASK: CHIPLET": 1010,
-    # "ABANDONED SITE: CHIPLET": 1020,
-    # "ON SITE TASK: CHIPLET": 1030,
-    # "MOVING TARGET: CHIPLET": 1040,
-    # "CABIN IN THE WOODS: CHIPLET": 1050,
-    # "MALICIOUS EMAILS: CHIPLET": 1060,
-    # "ADVANCED ASSIGNMENT: CHIPLET 1": 1070,
-    # "ADVANCED ASSIGNMENT: CHIPLET 2": 1071,
-    # "SHOPPING MALL: CHIPLET": 1080,
-    # "SWAMP OP: CHIPLET": 1090,
-    # "I NEED YOU: CHIPLET": 1100,
-    # "CHAMPION: CHIPLET": 1110,
-}
-
-hand_questline = {
-    "OPTIONAL ASSIGNMENT": 201,
-    "DESERT OP": 202,
-    "PEST CONTROL": 203,
-    # "OPTIONAL ASSIGNMENT: CHIPLET": 2010,
-    # "PEST CONTROL: CHIPLET": 2030,
-}
-
-duvet_questline = {
-    "DEEP DIVE": 301,
-    "APARTMENT": 302,
-    "GO TIME BABY": 303,
-    "OPPORTUNITY": 304,
-    # "PARTY TIME": 305,
-    "GO TIME": 306,
-    # "DEEP DIVE: CHIPLET 1": 3010,
-    # "DEEP DIVE: CHIPLET 2": 3011,
-    # "GO TIME BABY: CHIPLET": 3030,
-    # "OPPORTUNITY: CHIPLET 1": 3040,
-    # "OPPORTUNITY: CHIPLET 2": 3041,
-    # "OPPORTUNITY: CHIPLET 3": 3042,
-    # "OPPORTUNITY: CHIPLET 4": 3043,
-}
-
-starbucc_questline = {
-    "A TASTE": 401,
-    "ORGANIC SECTOR": 402,
-    "BELLAGAMBA": 403,
-    "EMPLOYEE SOCIAL 2": 404,
-    "STARBUCC RECOVERY": 405,
-    "FRIENDS FOREVER": 406,
-    # "ARMED ROBBERY": 407,
-    # "COFFEE HOUR": 408,
-    # "A TASTE: CHIPLET": 4010,
-    # "ORGANIC SECTOR: CHIPLET": 4020,
-    # "BELLAGAMBA: CHIPLET": 4030,
-    # "STARBUCC RECOVERY: CHIPLET": 4050,
-    # "FRIENDS FOREVER: CHIPLET": 4060,
-    # "ARMED ROBBERY: CHIPLET": 4070,
-    # "COFFEE HOUR: CHIPLET": 4080,
-}
-
-pgd_questline = {
-    "TEST 1": 501,
-    "TEST 2": 502,
-    "TEST 3": 503,
-    "INVITATION": 504,
-    # "TEST 1: CHIPLET": 5010,
-    # "TEST 2: CHIPLET": 5020,
-    # "TEST 3: CHIPLET": 5030,
-    # "INVITATION: CHIPLET": 5040,
-}
-
-flybynight_questline = {
-    "OOPS LOST MY PACKAGE": 601,
-    # "OOPS LOST MY PACKAGE: CHIPLET 1": 6010,
-    # "OOPS LOST MY PACKAGE: CHIPLET 2": 6011,
-}
-
-angel_questline = {
-    "OUTPOST RECOVERY": 701,
-    "CRITICAL STRUCTURE": 702,
-    "GIVE AND TAKE": 703,
-    "EXODUS": 704,
-    # "OUTPOST RECOVERY: CHIPLET": 7010,
-    # "CRITICAL STRUCTURE: CHIPLET": 7020,
-    # "GIVE AND TAKE: CHIPLET": 7030,
-    # "EXODUS: CHIPLET": 7040,
-}
+LOCATION_NAME_TO_ID.update(location_groups.tutorial_and_apartment)
+LOCATION_NAME_TO_ID.update(location_groups.concierge_questline)
+LOCATION_NAME_TO_ID.update(location_groups.hand_questline)
+LOCATION_NAME_TO_ID.update(location_groups.duvet_questline)
+LOCATION_NAME_TO_ID.update(location_groups.starbucc_questline)
+LOCATION_NAME_TO_ID.update(location_groups.pgd_questline)
+LOCATION_NAME_TO_ID.update(location_groups.flybynight_questline)
+LOCATION_NAME_TO_ID.update(location_groups.angel_questline)
+LOCATION_NAME_TO_ID.update(location_groups.tutorial_and_apartment)
 
 # Each Location instance must correctly report the "game" it belongs to.
 # To make this simple, it is common practice to subclass the basic Location class and override the "game" field.
@@ -279,7 +63,8 @@ def create_regular_locations(world: DDSWorld) -> None:
     ang_lvl9 = world.get_region("Angel Level 9")
 
     apartment_locations = get_location_names_with_ids(
-        ["APARTMENT: CHIPLET 1", "APARTMENT: CHIPLET 2"]
+        ["TUTORIAL: CHIPLET 1", "TUTORIAL: CHIPLET 2", "TUTORIAL: CHIPLET 3",
+         "APARTMENT: FLOOR CHIPLET", "APARTMENT: SHOWER CHIPLET", "APARTMENT: DAEMONS CHIPLET"]
     )
     apartment.add_locations(apartment_locations, DDSLocation)
     con_lvl1_locations = get_location_names_with_ids(
@@ -385,3 +170,4 @@ def create_events(world: DDSWorld) -> None:
     apartment.add_event(
         "Testing Complete", "Victory", location_type=DDSLocation, item_type=items.DDSItem
     )
+    # Remove Exodus and Champion as permanent locations, swap them in with events depending on victory condition in options

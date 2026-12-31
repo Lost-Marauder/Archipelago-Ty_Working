@@ -5,7 +5,7 @@ from typing import (Any, ClassVar, Dict, Set, TYPE_CHECKING)
 from worlds.AutoWorld import World
 
 # Imports of your world's files must be relative.
-from . import items, locations, options, regions, rules, webworld
+from . import items, locations, location_groups, options, regions, rules, webworld
 
 class DDSWorld(World):
     """
@@ -45,13 +45,14 @@ class DDSWorld(World):
         locations.create_all_locations(self)
 
     location_name_groups: ClassVar[Dict[str, Set[str]]] = {
-        "Concierge Quests": locations.concierge_questline,
-        "Hand Quests": locations.hand_questline,
-        "Duvet Quests": locations.duvet_questline,
-        "Starbucc Quests": locations.starbucc_questline,
-        "PGD Quests": locations.pgd_questline,
-        "xX_flybynight_Xx Quests": locations.flybynight_questline,
-        "Angel Quests": locations.angel_questline
+        "Concierge Quests": location_groups.concierge_questline,
+        "Hand Quests": location_groups.hand_questline,
+        "Duvet Quests": location_groups.duvet_questline,
+        "Starbucc Quests": location_groups.starbucc_questline,
+        "PGD Quests": location_groups.pgd_questline,
+        "xX_flybynight_Xx Quests": location_groups.flybynight_questline,
+        "Angel Quests": location_groups.angel_questline,
+        "Tutorial and Apartment": location_groups.tutorial_and_apartment,
     }
     item_name_groups: ClassVar[Dict[str, Set[str]]] = {
         "Vocations": items.vocation_unlock,
