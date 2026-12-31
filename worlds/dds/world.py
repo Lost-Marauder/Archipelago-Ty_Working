@@ -44,12 +44,20 @@ class DDSWorld(World):
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
 
-    #location_name_groups: ClassVar[Dict[str, Set[str]]] = {
-    #    "Base": locations.room,
-    #    "Gun": locations.primaryLocations,
-    #    "Hack": locations.secondaryLocations,
-
-    #}
+    location_name_groups: ClassVar[Dict[str, Set[str]]] = {
+        "Concierge Quests": locations.concierge_questline,
+        "Hand Quests": locations.hand_questline,
+        "Duvet Quests": locations.duvet_questline,
+        "Starbucc Quests": locations.starbucc_questline,
+        "PGD Quests": locations.pgd_questline,
+        "xX_flybynight_Xx Quests": locations.flybynight_questline,
+        "Angel Quests": locations.angel_questline
+    }
+    item_name_groups: ClassVar[Dict[str, Set[str]]] = {
+        "Vocations": items.vocation_unlock,
+        "Quest Unlocks": items.quest_unlock,
+        "Utility Unlocks": items.utility_unlock,
+    }
 
     def set_rules(self) -> None:
         rules.set_all_rules(self)

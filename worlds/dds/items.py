@@ -34,20 +34,55 @@ ITEM_NAME_TO_ID = {
     "Necromancer": 21,
     "Jester": 22,
 
-    # "The Concierge Unlock": 101,
-    # "The Hand Unlock": 102,
-    # "Duvet Unlock": 103,
-    # "Starbucc Unlock": 104,
+    "The Concierge Unlock": 101,
+    "The Hand Unlock": 102,
+    "Duvet Unlock": 103,
+    "PGD Unlock": 104,
+    "Starbucc Unlock": 105,
+    "xX_flybynight_Xx Unlock": 106,
+    "Angel Unlock": 107,
 
     # "Progressive Concierge": 111,
     # "Progressive Hand": 112,
     # "Progressive Duvet": 113,
     # "Progressive Starbucc": 114,
 
-    # "Mission Level Up": 90,
+    "Mission Level Up": 90,
     "Chiplet": 91,
     # "Ligma": 99,
 }
+
+vocation_unlock = {
+    "Infiltrator": 11,
+    "Gunmeister": 12,
+    "Acrobat": 13,
+    "Medic": 14,
+    "Technician": 15,
+    "Chronomancer": 16,
+    "Esper": 17,
+    "Hacker": 18,
+    "Empath": 19,
+    "Knight": 20,
+    "Necromancer": 21,
+    "Jester": 22,
+}
+
+quest_unlock = {
+    "The Concierge Unlock": 101,
+    "The Hand Unlock": 102,
+    "Duvet Unlock": 103,
+    "PGD Unlock": 104,
+    "Starbucc Unlock": 105,
+    "xX_flybynight_Xx Unlock": 106,
+    "Angel Unlock": 107,
+}
+
+utility_unlock = {
+    "Gun Unlock": 1,
+    "Terminal Unlock": 2,
+    "Melee Unlock": 3,
+}
+
 
 # Items should have a defined default classification.
 # In our case, we will make a dictionary from item name to classification.
@@ -55,6 +90,13 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Gun Unlock": ItemClassification.progression | ItemClassification.useful,
     "Terminal Unlock": ItemClassification.progression | ItemClassification.useful,
     "Melee Unlock": ItemClassification.progression | ItemClassification.useful,
+    "The Concierge Unlock": ItemClassification.progression,
+    "The Hand Unlock": ItemClassification.progression,
+    "Duvet Unlock": ItemClassification.progression,
+    "Starbucc Unlock": ItemClassification.progression,
+    "PGD Unlock": ItemClassification.progression,
+    "xX_flybynight_Xx Unlock": ItemClassification.progression,
+    "Angel Unlock": ItemClassification.progression,
     "Infiltrator": ItemClassification.progression,
     "Gunmeister": ItemClassification.progression,
     "Acrobat": ItemClassification.progression,
@@ -67,7 +109,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Knight": ItemClassification.progression,
     "Necromancer": ItemClassification.progression,
     "Jester": ItemClassification.progression,
-    # "Mission Level Up": ItemClassification.progression,
+    "Mission Level Up": ItemClassification.progression,
     "Chiplet": ItemClassification.filler,
 }
 
@@ -106,6 +148,13 @@ def create_all_items(world: DDSWorld) -> None:
         world.create_item("Gun Unlock"),
         world.create_item("Terminal Unlock"),
         world.create_item("Melee Unlock"),
+        world.create_item("The Concierge Unlock"),
+        world.create_item("The Hand Unlock"),
+        world.create_item("Duvet Unlock"),
+        world.create_item("Starbucc Unlock"),
+        world.create_item("PGD Unlock"),
+        world.create_item("xX_flybynight_Xx Unlock"),
+        world.create_item("Angel Unlock"),
         world.create_item("Infiltrator"),
         world.create_item("Gunmeister"),
         world.create_item("Acrobat"),
@@ -118,8 +167,11 @@ def create_all_items(world: DDSWorld) -> None:
         world.create_item("Knight"),
         world.create_item("Necromancer"),
         world.create_item("Jester"),
-        # world.create_item("Mission Level Up")
     ]
+
+    for l in range(9):
+        itempool.append(world.create_item("Mission Level Up"))
+
     number_of_items = len(itempool)
 
     number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player))
